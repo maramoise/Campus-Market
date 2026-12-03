@@ -58,7 +58,7 @@ public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options
         // maxim o cerere "În așteptare" per utilizator (Pending = 0)
         modelBuilder.Entity<SellerRequest>()
             .HasIndex(r => r.UserId)
-            .HasFilter("[Status] = 0")
+            .HasFilter("\"Status\" = 0")
             .IsUnique();
     }
 }
