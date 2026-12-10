@@ -1,0 +1,75 @@
+services:
+  # 1) SDK runner — îl folosim pentru 'dotnet new', restore, migrații etc.
+  sdk:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /src
+    environment:
+      - PATH=/root/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+    volumes:
+      - ./:/src
+      - nugetstorevolume:/root/.nuget/packages
+      - dotnet-toolsstorevolume:/root/.dotnet/tools
+    # în aceeași rețea cu baza de date (pentru comenzile dotnet ef)
+    networks: [appnet]
+    # nu pornește implicit; îl chemăm punctual cu `docker compose run`
+    profiles: [tools]
+
+  # 2) App runner — rulează aplicația cu hot-reload
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - PATH=/root/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      - ASPNETCORE_ENVIRONMENT=${ASPNETCORE_ENVIRONMENT:-Development}
+      - ASPNETCORE_URLS=${ASPNETCORE_URLS:-http://0.0.0.0:8080}
+      # dotnet watch verifică periodic fișierele; necesar când folderul proiectului este pe Windows
+      # (modificările nu ajung în container ca evenimente, deci fără această setare nu se face reîncărcarea)
+      - DOTNET_USE_POLLING_FILE_WATCHER=true
+      # înlocuiește stringul de conexiune din appsettings.json (LocalDB funcționează doar pe Windows);
+      # serverul este containerul db, utilizatorul sa
+      - ConnectionStrings__DefaultConnection=Server=db;Database=${MSSQL_DATABASE:-DockerProjectDB};User Id=sa;Password=${SA_PASSWORD:-DawPassword1};TrustServerCertificate=True;
+    ports:
+      - "${APP_PORT:-8080}:8080"
+    volumes:
+      - ./:/src
+      - nugetstorevolume:/root/.nuget/packages
+      - dotnet-toolsstorevolume:/root/.dotnet/tools
+    # după ce generăm proiectul, directorul de lucru este subfolderul proiectului
+    working_dir: /src/${DOCKER_PROJECT_NAME:-DockerProject}
+    command: ["sh", "-c", "export PATH=/root/.dotnet/tools:$$PATH && dotnet watch --non-interactive run --urls http://0.0.0.0:8080"]
+    networks: [appnet]
+
+  # 3) Serverul de baze de date SQL Server 2022
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    # imaginea există doar pentru procesoare x86-64; pe un Mac cu procesor Apple rulează prin emulare
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD:-DawPassword1}
+    ports:
+      - "${MSSQL_PORT:-1433}:1433"
+    volumes:
+      - datamountvolume:/var/opt/mssql
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -C -Q 'SELECT 1' || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 30s
+    networks: [appnet]
+
+volumes:
+  datamountvolume:
+  nugetstorevolume:
+  dotnet-toolsstorevolume:
+
+networks:
+  appnet:
+    driver: bridge
