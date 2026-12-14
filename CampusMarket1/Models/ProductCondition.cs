@@ -3,8 +3,7 @@
     public enum ProductCondition
     {
         Nou,
-        FoarteBun,
-        Bun,
+        CaNou,
         Folosit
     }
 }
