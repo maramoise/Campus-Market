@@ -1,9 +1,16 @@
-﻿namespace CampusMarket1.Models
+﻿using System.ComponentModel.DataAnnotations;
+namespace CampusMarket1.Models
 {
     public enum ApprovalStatus
     {
+        [Display(Name = "In asteptare")]
         InAsteptare,
-        Aprobat,
-        Respins
+        
+        [Display(Name = "Aprobata")]
+        Aprobata,
+        
+        [Display(Name = "Respinsa")]
+        Respinsa
     }
+    
 }

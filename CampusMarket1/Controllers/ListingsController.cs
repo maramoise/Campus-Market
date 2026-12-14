@@ -19,7 +19,7 @@ namespace CampusMarket1.Controllers
             var listings = await _context.Listings
                                          .Include(l => l.Seller)
                                          .Include(l => l.Category)
-                                         .Where(l => l.ApprovalStatus == ApprovalStatus.Aprobat)
+                                         .Where(l => l.ApprovalStatus == ApprovalStatus.Aprobata)
                                          .ToListAsync();
 
             ViewBag.Listings = listings;

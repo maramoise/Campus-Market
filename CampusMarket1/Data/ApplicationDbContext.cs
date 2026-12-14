@@ -13,5 +13,7 @@ namespace CampusMarket1.Data
         public DbSet<Review> Reviews { get; set; }
 
         public DbSet<CartItem> CartItems { get; set; }
+
+        public DbSet<SellerRequest> SellerRequests { get; set; }
     }
 }
