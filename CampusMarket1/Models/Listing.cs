@@ -10,8 +10,10 @@ namespace CampusMarket1.Models
         [Required(ErrorMessage = "Titlul este obligatoriu")]
         public string Title { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "Descrierea este obligatorie")]
         public string Description { get; set; } = string.Empty;
 
+        [Required(ErrorMessage = "Imaginea este obligatorie")]
         public string ImageUrl { get; set; } = string.Empty;
 
         [Required(ErrorMessage = "Prețul este obligatoriu")]

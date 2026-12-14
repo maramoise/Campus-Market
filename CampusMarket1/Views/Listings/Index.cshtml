@@ -1,0 +1,21 @@
+﻿@{
+    ViewBag.Title = "Anunțuri";
+}
+
+<h2 class="text-center">Afișare anunțuri</h2>
+
+<br />
+
+@* Informațiile anunțului se afișează cu Partial View-ul _ListingInfo *@
+
+@foreach (CampusMarket1.Models.Listing listing in ViewBag.Listings)
+{
+    <div class="card">
+
+        <partial name="_ListingInfo" model="listing" />
+
+    </div>
+
+    <br />
+    <br />
+}
