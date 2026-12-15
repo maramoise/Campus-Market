@@ -1,12 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 
-namespace CampusMarket1.Controllers;
-
-public class SellerRequestsController : Controller
+namespace CampusMarket1.Controllers
 {
-    // GET
-    public IActionResult Index()
+    public class SellerRequestsController : Controller
     {
-        return View();
+        // GET: SellerRequestsController
+        public ActionResult Index()
+        {
+            return View();
+        }
+
     }
 }
