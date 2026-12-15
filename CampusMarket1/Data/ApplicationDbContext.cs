@@ -15,5 +15,18 @@ namespace CampusMarket1.Data
         public DbSet<CartItem> CartItems { get; set; }
 
         public DbSet<SellerRequest> SellerRequests { get; set; }
+        protected override void OnModelCreating(ModelBuilder builder)
+        {
+            base.OnModelCreating(builder);
+
+            builder.Entity<CartItem>()
+                .HasOne(c => c.User)
+                .WithMany() // sau .WithMany(u => u.CartItems) dacă ai definit lista în ApplicationUser
+                .HasForeignKey(c => c.UserId)
+                .OnDelete(DeleteBehavior.Restrict);
+        }
     }
+    
+    
 }
+
