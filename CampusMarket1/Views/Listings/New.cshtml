@@ -1,0 +1,57 @@
+﻿@model CampusMarket1.Models.Listing
+
+<h2 class="text-center mt-5">Adaugă un anunț nou</h2>
+
+<form method="post" asp-controller="Listings" asp-action="New">
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group mt-3">
+        <label asp-for="Title" class="form-label">Titlu anunț</label>
+        <input asp-for="Title" class="form-control" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="Description" class="form-label">Descriere</label>
+        <textarea asp-for="Description" class="form-control"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="Price" class="form-label">Preț</label>
+        <input asp-for="Price" class="form-control" type="number" step="0.01" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="Stock" class="form-label">Stoc</label>
+        <input asp-for="Stock" class="form-control" type="number" />
+        <span asp-validation-for="Stock" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="Condition" class="form-label">Stare produs</label>
+        <select asp-for="Condition" asp-items="Html.GetEnumSelectList<CampusMarket1.Models.ProductCondition>()" class="form-select">
+            <option value="">Selectează condiția produsului</option>
+        </select>
+        <span asp-validation-for="Condition" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="CategoryId" class="form-label">Categorie</label>
+        <select asp-for="CategoryId" asp-items="ViewBag.Categories" class="form-select">
+            <option value="">Selectează categoria</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group mt-3">
+        <label asp-for="ImageUrl" class="form-label">Imagine</label>
+        <input asp-for="ImageUrl" class="form-control" />
+        <span asp-validation-for="ImageUrl" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success mt-3">Adaugă anunț</button>
+
+</form>

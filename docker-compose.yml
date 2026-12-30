@@ -7,6 +7,7 @@ services:
     working_dir: /src
     environment:
       - PATH=/root/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      - ConnectionStrings__DefaultConnection=Server=db;Database=${MSSQL_DATABASE:-DockerProjectDB};User Id=sa;Password=${SA_PASSWORD:-DawPassword1};TrustServerCertificate=True;
     volumes:
       - ./:/src
       - nugetstorevolume:/root/.nuget/packages

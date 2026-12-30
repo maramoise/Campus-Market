@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Mvc.ModelBinding.Validation;
 
 namespace CampusMarket1.Models
 {
@@ -31,12 +32,14 @@ namespace CampusMarket1.Models
         [Required]
         public int CategoryId { get; set; }
 
+        [ValidateNever]
         public virtual Category Category { get; set; } = null!;
 
         // Cheia straina catre utilizatorul care vinde produsul
-        [Required]
+        [ValidateNever]
         public string SellerId { get; set; } = string.Empty;
 
+        [ValidateNever]
         public virtual ApplicationUser Seller { get; set; } = null!;
 
         public ApprovalStatus ApprovalStatus { get; set; } = ApprovalStatus.InAsteptare;
