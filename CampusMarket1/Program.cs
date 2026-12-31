@@ -1,6 +1,12 @@
 using CampusMarket1.Data;
 using CampusMarket1.Models;
 using Microsoft.EntityFrameworkCore;
+//fix ca sa mearga listings/new
+using System.Globalization;
+
+var cultureInfo = new CultureInfo("en-US");
+CultureInfo.DefaultThreadCurrentCulture = cultureInfo;
+CultureInfo.DefaultThreadCurrentUICulture = cultureInfo;
 
 var builder = WebApplication.CreateBuilder(args);
 
